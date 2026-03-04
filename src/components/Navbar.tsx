@@ -8,6 +8,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import logoImage from "@/assets/logo.png";
 import UserAvatarMenu from "@/components/UserAvatarMenu";
 import { AUTH_CHANGED_EVENT } from "@/components/UserAvatarMenu";
+import SearchBar from "@/components/SearchBar";
+import NavMoreDropdown from "@/components/NavMoreDropdown";
 
 
 const Navbar = () => {
@@ -38,7 +40,6 @@ const Navbar = () => {
     { label: t("nav.activities"), path: "/activities" },
     { label: t("nav.budget"), path: "/budget" },
     { label: t("nav.contact"), path: "/contact" },
-    { label: t("nav.instructions"), path: "/instructions" },
   ];
 
   return (
@@ -71,9 +72,13 @@ const Navbar = () => {
               {item.label}
             </Link>
           ))}
+          <NavMoreDropdown variant="desktop" />
         </div>
 
         <div className="hidden lg:flex items-center gap-2">
+          <div className="w-72">
+            <SearchBar placeholder="Search trips, destinations..." />
+          </div>
           {/* Language switcher */}
           <button
             onClick={() => setLanguage(language === "en" ? "ar" : "en")}
@@ -117,6 +122,9 @@ const Navbar = () => {
       {/* Mobile menu */}
       {isOpen && (
         <div className="lg:hidden border-t border-border bg-card px-4 pb-4 max-h-[70vh] overflow-y-auto">
+          <div className="pt-3">
+            <SearchBar placeholder="Search..." />
+          </div>
           {navItems.map((item) => (
             <Link
               key={item.path}
@@ -132,6 +140,9 @@ const Navbar = () => {
               {item.label}
             </Link>
           ))}
+          <div className="mt-2">
+            <NavMoreDropdown variant="mobile" onNavigate={() => setIsOpen(false)} />
+          </div>
           <div className="flex gap-2 mt-3 pt-3 border-t border-border">
             <Button variant="ghost" size="sm" className="flex-1" asChild>
               <Link to="/chatbot" onClick={() => setIsOpen(false)}>{t("nav.chatbot")}</Link>

@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StarRating from "@/components/StarRating";
-import DraggableGlobe from "@/components/DraggableGlobe";
 import { allDestinations } from "@/data/destinations";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { allActivities } from "@/data/activities";
@@ -212,22 +211,6 @@ const DestinationDetail = () => {
                       <span className="text-sm font-medium text-card-foreground">{attr}</span>
                     </div>
                   ))}
-                </div>
-              </motion.div>
-
-              <motion.div initial="hidden" animate="visible" custom={1.5} variants={fadeUp}>
-                <div className="bg-card rounded-xl p-6 shadow-[var(--shadow-card)] border border-border">
-                  <div className="flex items-start justify-between gap-6 flex-wrap">
-                    <div>
-                      <h2 className="text-xl font-display font-bold text-foreground mb-2 flex items-center gap-2">
-                        <Sparkles className="w-5 h-5 text-primary" /> Interactive Globe
-                      </h2>
-                      <p className="text-sm text-muted-foreground">Drag to rotate and explore the world from {dest.name}.</p>
-                    </div>
-                    <div className="w-full sm:w-auto flex justify-center">
-                      <DraggableGlobe size="lg" />
-                    </div>
-                  </div>
                 </div>
               </motion.div>
 

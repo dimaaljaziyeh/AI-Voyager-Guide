@@ -14,6 +14,8 @@ import Login from "./pages/Login";
 import Contact from "./pages/Contact";
 import Instructions from "./pages/Instructions";
 import BudgetTracker from "./pages/BudgetTracker";
+import FAQs from "./pages/FAQs";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 import AdminPanel from "./pages/AdminPanel";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminUsers from "./pages/AdminUsers";
@@ -30,6 +32,7 @@ import Profile from "./pages/Profile";
 import ProfileEdit from "./pages/ProfileEdit";
 import TripPlanDetails from "./pages/TripPlanDetails";
 import TripPlanEdit from "./pages/TripPlanEdit";
+import Search from "./pages/Search";
 import NotFound from "./pages/NotFound";
 import Chats from "./pages/chat"
 
@@ -80,7 +83,10 @@ const App = () => {
                   <Route path="/profile/edit" element={<ProfileEdit />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/instructions" element={<Instructions />} />
+                  <Route path="/faqs" element={<FAQs />} />
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                   <Route path="/budget" element={<BudgetTracker />} />
+                  <Route path="/search" element={<Search />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </BrowserRouter>

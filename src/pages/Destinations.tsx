@@ -5,7 +5,6 @@ import { MapPin, Star, Sun, Search, Globe, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import DraggableGlobe from "@/components/DraggableGlobe";
 import { allDestinations, comingSoonCountries } from "@/data/destinations";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { publicListDestinations } from "@/lib/publicDestinationsApi";
@@ -149,18 +148,6 @@ const Destinations = () => {
             </motion.div>
           </motion.div>
 
-          <div className="bg-card rounded-xl p-6 shadow-[var(--shadow-card)] border border-border mb-10">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div>
-                <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground">Explore Malaysia</h2>
-                <p className="text-muted-foreground mt-2 max-w-xl">Drag the globe to rotate and discover more destinations.</p>
-              </div>
-              <div className="flex items-center justify-center w-full md:w-auto">
-                <DraggableGlobe size="lg" />
-              </div>
-            </div>
-          </div>
-
           {/* Destination Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {filtered.map((dest, i) => (
@@ -182,10 +169,6 @@ const Destinations = () => {
                       <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded-full glass-card">
                         <Star className="w-3 h-3 text-coral fill-coral" />
                         <span className="text-xs font-medium text-primary-foreground">{dest.rating}</span>
-                      </div>
-
-                      <div className="absolute bottom-3 right-3">
-                        <DraggableGlobe size="sm" label="" />
                       </div>
                     </div>
                     <div className="p-4">

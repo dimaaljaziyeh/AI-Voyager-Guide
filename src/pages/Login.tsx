@@ -19,13 +19,22 @@ const Login = () => {
 
   const handleSubmit = async () => {
     setError(null);
+
+    if (!isLogin) {
+      const n = String(name || "").trim();
+      if (n.length < 2) {
+        setError("Name is required");
+        return;
+      }
+    }
+
     setLoading(true);
 
     try {
       const endpoint = isLogin ? "/api/auth/login" : "/api/auth/register";
       const payload = isLogin
         ? { email, password }
-        : { name, email, password };
+        : { name: String(name || "").trim(), email, password };
 
       const res = await fetch(`${apiBaseUrl}${endpoint}`, {
         method: "POST",

@@ -22,6 +22,9 @@ const publicDestinationsCmsRoutes = require("./routes/publicDestinationsCmsRoute
 const adminUploadsRoutes = require("./routes/adminUploadsRoutes");
 const publicRoutes = require("./routes/publicRoutes");
 const trackingRoutes = require("./routes/trackingRoutes");
+const searchRoutes = require("./routes/searchRoutes");
+const eventsRoutes = require("./routes/eventsRoutes");
+const aiSuggestionsRoutes = require("./routes/aiSuggestionsRoutes");
 
 const app = express();
 
@@ -89,6 +92,9 @@ app.use("/api/contact", contactRoutes);
 app.use("/api", tripPlansRoutes);
 app.use("/api", publicRoutes);
 app.use("/api/tracking", trackingRoutes);
+app.use("/api", searchRoutes);
+app.use("/api", eventsRoutes);
+app.use("/api", aiSuggestionsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ message: "Not found" });

@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { Navigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { TRIP_PLANS_CHANGED_EVENT } from "@/lib/tripPlansEvents";
+import AiVoyagerDashboard from "@/components/ai-voyager/AiVoyagerDashboard";
 
 type DashboardResponse = {
   user: { id: number; name: string; email: string; profileImageUrl?: string; phone?: string };
@@ -20,6 +21,23 @@ type TripPlanRow = {
   status: string;
   created_at: string;
 };
+
+function getFirstName(fullName: string | undefined | null) {
+  const s = String(fullName || "").trim();
+  if (!s) return "";
+  return s.split(/\s+/)[0] || "";
+}
+
+function getStoredUserName(): string {
+  try {
+    const raw = localStorage.getItem("user");
+    if (!raw) return "";
+    const u = JSON.parse(raw);
+    return String(u?.firstName || u?.name || "").trim();
+  } catch {
+    return "";
+  }
+}
 
 const UserDashboard = () => {
   const token = localStorage.getItem("token");
@@ -103,7 +121,9 @@ const UserDashboard = () => {
       <Navbar />
       <div className="pt-24 section-padding">
         <div className="container mx-auto">
-          <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground">My Dashboard</h1>
+          <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground">
+            Hello {getFirstName(data?.user?.name) || getFirstName(getStoredUserName()) || "there"}
+          </h1>
           <p className="text-muted-foreground mt-2">Manage your profile and bookings.</p>
 
           {error && <p className="text-sm text-destructive mt-6">{error}</p>}
@@ -151,6 +171,8 @@ const UserDashboard = () => {
                   </Button>
                 </div>
               </div>
+
+              <AiVoyagerDashboard context="dashboard" />
 
               <div className="bg-card rounded-xl p-6 shadow-[var(--shadow-card)] border border-border">
                 <div className="flex items-center justify-between gap-3 flex-wrap">

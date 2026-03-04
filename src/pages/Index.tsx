@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HeroSlider from "@/components/HeroSlider";
-import TravelStyleSection from "@/components/TravelStyleSection";
 import { useLanguage } from "@/contexts/LanguageContext";
 import heroBg from "@/assets/hero-bg.jpg";
 import { allDestinations } from "@/data/destinations";
+import AiVoyagerDashboard from "@/components/ai-voyager/AiVoyagerDashboard";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -77,6 +77,8 @@ const Index = () => {
           </div>
         </motion.div>
       </section>
+
+      <AiVoyagerDashboard context="home" />
 
       {/* Features */}
       <section className="section-padding bg-background" id="about">
@@ -159,8 +161,6 @@ const Index = () => {
       </section>
 
       <HeroSlider contained />
-
-      <TravelStyleSection />
 
       {/* Reviews */}
       <section className="section-padding bg-background">
